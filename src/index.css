@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors — Vista237 design system */
+  --color-forest: #111a10;
+  --color-forest-light: #1a2818;
+  --color-olive: #273320;
+  --color-olive-light: #32422c;
+  --color-gold: #d4a45b;
+  --color-gold-hover: #c69449;
+  --color-gold-pressed: #a97836;
+  --color-sand: #e8d6b5;
+  --color-ivory: #f5f1e8;
+  --color-stone: #c9ae82;
+  --color-success: #4f8a3b;
+  --color-warning: #d4a45b;
+  --color-error: #b74134;
+  --color-info: #2f6f9f;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow-card: 0 8px 30px rgba(17, 26, 16, 0.08);
+  --shadow-card-hover: 0 15px 45px rgba(17, 26, 16, 0.15);
+  --shadow-button: 0 6px 18px rgba(212, 164, 91, 0.25);
+
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-fade-in: fade-in 1s ease-out both;
+  --animate-drift: drift 18s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes drift {
+    0%, 100% { stroke-dashoffset: 0; }
+    50% { stroke-dashoffset: 40; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-ivory);
+    color: #222222;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background-color: var(--color-gold);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-sm tracking-wide transition-all duration-300 text-white;
+    background-color: var(--color-gold);
+    box-shadow: var(--shadow-button);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-gold-hover);
+    transform: translateY(-2px);
+  }
+  .btn-primary:active {
+    background-color: var(--color-gold-pressed);
+    transform: translateY(0);
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-sm tracking-wide transition-all duration-300 bg-transparent border-2;
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-gold);
+    color: white;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-sm tracking-wide transition-all duration-300 text-white;
+    background-color: var(--color-olive);
+  }
+  .btn-dark:hover {
+    background-color: var(--color-olive-light);
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-sm tracking-wide transition-all duration-300 border-2 border-white/40 text-white;
+  }
+  .btn-ghost-light:hover {
+    @apply border-white bg-white/10;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-[18px] overflow-hidden border transition-all duration-300;
+    border-color: var(--color-sand);
+    box-shadow: var(--shadow-card);
+  }
+  .card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em];
+    color: var(--color-gold);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1.5px;
+    background-color: var(--color-gold);
+    display: inline-block;
+  }
+
+  /* Section paddings */
+  .section {
+    @apply px-6 md:px-10 lg:px-16 py-20 md:py-28;
+  }
+  .container-vista {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Pillar / four-icon motif (from logo: mountain, heritage, water, culture) */
+  .pillar-icon {
+    @apply w-14 h-14 rounded-full flex items-center justify-center border;
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+
+  /* Input fields */
+  .input-field {
+    @apply w-full rounded-[10px] border px-4 py-3 text-sm bg-white transition-colors;
+    border-color: var(--color-stone);
+  }
+  .input-field:focus {
+    border-color: var(--color-gold);
+  }
+
+  /* Nav link underline */
+  .nav-link {
+    @apply relative text-sm font-medium tracking-wide transition-colors;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    height: 2px;
+    width: 0;
+    background-color: var(--color-gold);
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold;
+    background-color: var(--color-sand);
+    color: var(--color-forest);
+  }
+
+  .divider-gold {
+    @apply w-16 h-[2px] mx-auto;
+    background-color: var(--color-gold);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-hero-gradient {
+    background: linear-gradient(180deg, rgba(17,26,16,0.15) 0%, rgba(17,26,16,0.55) 55%, rgba(17,26,16,0.92) 100%);
+  }
+  .bg-forest-gradient {
+    background: linear-gradient(180deg, var(--color-forest) 0%, var(--color-olive) 100%);
+  }
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-sand) 100%);
+  }
+}
